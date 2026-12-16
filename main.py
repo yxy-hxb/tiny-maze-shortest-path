@@ -1,16 +1,13 @@
 import os
-f=os.environ.get('MAKEFUN_INPUT_DIR','/input')
-n,=os.listdir(f)
-f=open(f+'/'+n)
-o=open(os.environ.get('MAKEFUN_OUTPUT_DIR','/output')+'/'+n[:-2]+'out','w')
-next(f)
-for s in f:
- r,c=map(int,s.split())
- c+=1
- s=f.read(r*c)
- b=[-(i in '.E') for i in s]+[0]*c
- a=[s.find('S')]
- for i in a:
-  for j in i-c,i+c,i-1,i+1:
-   if b[j]<0:b[j]=b[i]+1;a+=[j]
- print(b[s.find('E')],file=o)
+a=os.environ.get('MAKEFUN_INPUT_DIR','/input')
+b,=os.listdir(a)
+r=open(a+'/'+b)
+next(r)
+s=open(os.environ.get('MAKEFUN_OUTPUT_DIR','/output')+'/'+b[:-2]+'out','w')
+for e in r:
+  c,i=map(int,e.split());i+=1;e=r.read(c*i)
+  n=[-(d in'S.')for d in e+i*' '];k=[e.find('E')]
+  for j in k:
+    for d in j+i,j-i,j-1,j+1:
+      if n[d]<0:n[d]=n[j]+1;k+=[d]
+  print(n[e.find('S')], file=s)
